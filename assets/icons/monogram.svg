@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40" fill="none">
+  <title>ЮК</title>
+  <g stroke="#754b35" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 7h12M3 33h12M8 7v26M8 20h8M32 7h12M32 33h12M37 7v26M37 21 51 7M41 17l12 16M47 7h7M47 33h8"/>
+    <path d="M36 20c0 8-4 14-10 14s-10-6-10-14 4-14 10-14 10 6 10 14Z"/>
+  </g>
+  <path fill="#754b35" d="M7 7h2.5v26H7zm29 0h2.4v26H36zM41 17l1.5-1.6L54 33h-2.6z"/>
+</svg>
