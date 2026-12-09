@@ -463,7 +463,10 @@ svg { display: block; }
   border: 1px solid var(--rule);
   overscroll-behavior: contain;
 }
+.education-viewer[open],
+.education-viewer[open]::backdrop { animation: education-viewer-open .24s var(--ease) both; }
 .education-viewer::backdrop { background: rgb(36 55 72 / 82%); }
+@keyframes education-viewer-open { from { opacity: 0; } to { opacity: 1; } }
 body:has(.education-viewer[open]) { overflow: hidden; }
 .education-viewer-inner { padding: clamp(.85rem, 2.8vw, 1.85rem); }
 .education-viewer-header,
@@ -493,6 +496,36 @@ body:has(.education-viewer[open]) { overflow: hidden; }
 .education-viewer-previous .icon { transform: rotate(180deg); }
 .education-viewer-previous:hover .icon { transform: translateX(-2px) rotate(180deg); }
 .education-viewer-full { display: inline-flex; min-height: 44px; align-items: center; font-size: .88rem; text-underline-offset: .2em; }
+
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .education-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+  }
+  .education-viewer-inner {
+    display: grid;
+    grid-template-rows: auto minmax(6rem, 1fr) auto;
+    height: 100%;
+    padding: max(.85rem, env(safe-area-inset-top))
+      max(.85rem, env(safe-area-inset-right))
+      max(.85rem, env(safe-area-inset-bottom))
+      max(.85rem, env(safe-area-inset-left));
+  }
+  .education-viewer-figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+  .education-viewer-figure img { height: 100%; }
+  .education-viewer-controls button { width: 3.25rem; }
+  .education-viewer-close,
+  .education-viewer-full { min-height: 3rem; }
+}
 
 .dark-surface { color: var(--paper); background-color: var(--ink); }
 .quote { position: relative; isolation: isolate; overflow: clip; }

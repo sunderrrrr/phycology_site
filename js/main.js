@@ -102,8 +102,13 @@ if (typeof educationViewer?.showModal === "function" && educationDocuments.lengt
   let currentIndex = 0;
   let opener;
   let touchStart;
+  let slideAnimation;
+  let pendingSlide;
 
   function showDocument(index) {
+    const direction = Math.sign(index - currentIndex);
+    slideAnimation?.cancel();
+    pendingSlide = undefined;
     currentIndex = (index + educationDocuments.length) % educationDocuments.length;
     const preview = educationDocuments[currentIndex];
     image.src = preview.href;
@@ -112,6 +117,23 @@ if (typeof educationViewer?.showModal === "function" && educationDocuments.lengt
     name.textContent = preview.dataset.documentTitle;
     count.textContent = `${currentIndex + 1} из ${educationDocuments.length}`;
     fullImage.href = preview.href;
+
+    if (!educationViewer.open || reduceMotion.matches || !image.decode || !image.animate) return;
+
+    const decoded = image.decode();
+    pendingSlide = decoded;
+    decoded.then(() => {
+      if (pendingSlide !== decoded || !educationViewer.open || reduceMotion.matches) return;
+      slideAnimation = image.animate(
+        [
+          { opacity: .35, transform: `translateX(${direction * 12}px)` },
+          { opacity: 1, transform: "translateX(0)" },
+        ],
+        { duration: 240, easing: getComputedStyle(educationViewer).getPropertyValue("--ease").trim() },
+      );
+    }, () => {
+      if (pendingSlide === decoded) pendingSlide = undefined;
+    });
   }
 
   educationDocuments.forEach((preview, index) => {
@@ -136,7 +158,12 @@ if (typeof educationViewer?.showModal === "function" && educationDocuments.lengt
   educationViewer.addEventListener("click", (event) => {
     if (event.target === educationViewer) educationViewer.close();
   });
-  educationViewer.addEventListener("close", () => opener?.focus());
+  educationViewer.addEventListener("close", () => {
+    pendingSlide = undefined;
+    slideAnimation?.cancel();
+    touchStart = undefined;
+    opener?.focus();
+  });
   educationViewer.addEventListener("keydown", (event) => {
     if (event.key === "Escape") event.stopPropagation();
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -148,6 +175,9 @@ if (typeof educationViewer?.showModal === "function" && educationDocuments.lengt
   image.addEventListener("touchstart", (event) => {
     touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
   }, { passive: true });
+  image.addEventListener("touchcancel", () => {
+    touchStart = undefined;
+  });
   image.addEventListener("touchend", (event) => {
     if (!touchStart) return;
     const { clientX, clientY } = event.changedTouches[0];
