@@ -621,6 +621,11 @@ body:has(.education-viewer[open]) { overflow: hidden; }
 @media (min-width: 701px) {
   .hero-photo { aspect-ratio: 5 / 5.65; }
   .hero-photo img { object-position: 54% 17%; }
+  .contact-image {
+    width: auto;
+    margin-inline-end: min(calc(-1 * var(--gutter)), calc((var(--measure) - 100vw) / 2));
+  }
+  .contact-image img { object-position: right 56%; }
 }
 @media (min-width: 701px) and (max-height: 760px) {
   .hero-spread { padding-top: 2rem; }
